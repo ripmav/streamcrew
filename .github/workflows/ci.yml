@@ -120,20 +120,20 @@ jobs:
       # The API contract must lint and the generated Go code must match the
       # protobuf (ADR-0010, Code-ADR-0016). Versions pinned in api/generate.go.
       - name: buf lint
-        run: go run github.com/bufbuild/buf/cmd/buf@v1.75.0 lint
+        run: go run github.com/bufbuild/buf/cmd/buf@v1.76.0 lint
 
       - name: buf generate diff
         run: |
           export PATH="$PATH:$HOME/go/bin"
           go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
           go install connectrpc.com/connect/v2/cmd/protoc-gen-connect-go@v2.0.1
-          go run github.com/bufbuild/buf/cmd/buf@v1.75.0 generate
+          go run github.com/bufbuild/buf/cmd/buf@v1.76.0 generate
           git diff --exit-code -- api/gen
 
       - name: golangci-lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
-          version: v2.15.0
+          version: v2.16.0
 
       # The variant with the tag localaudio (ADR-0020 §1, Review 345-12)
       # gets its own lint run: the tagged and the untagged variant
@@ -141,7 +141,7 @@ jobs:
       - name: golangci-lint -tags localaudio
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
-          version: v2.15.0
+          version: v2.16.0
           args: "--build-tags=localaudio ./..."
 
       - name: govulncheck
@@ -267,7 +267,7 @@ jobs:
       # The release configuration must stay valid (goreleaser v2, pinned
       # like the other build tools).
       - name: goreleaser check
-        run: go run github.com/goreleaser/goreleaser/v2@v2.20.3 check
+        run: go run github.com/goreleaser/goreleaser/v2@v2.20.6 check
 
       # In the same job to save a billed minute: build the image, run version
       # and serve, check /healthz and /readyz and a clean stop on SIGTERM.
